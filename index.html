@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Sports - Premium Arena</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+
+    <div class="auth-wrapper">
+        <div class="brand-section">
+            <h1 class="brand-logo">MY SPORTS</h1>
+            <p class="brand-tagline">THE ULTIMATE GAMING ARENA</p>
+        </div>
+
+        <div class="auth-tabs">
+            <button id="tab-login" class="tab-btn active" onclick="switchAuthMode('login')">লগইন</button>
+            <button id="tab-register" class="tab-btn" onclick="switchAuthMode('register')">রেজিস্ট্রেশন</button>
+        </div>
+
+        <div id="login-box" class="auth-card active">
+            <form id="login-form">
+                <div class="input-field-group">
+                    <label><i class="fa-solid fa-phone"></i> মোবাইল নাম্বার</label>
+                    <div class="input-wrapper">
+                        <input type="tel" id="login-phone" placeholder="আপনার মোবাইল নাম্বার দিন" required>
+                    </div>
+                </div>
+                <div class="input-field-group">
+                    <label><i class="fa-solid fa-lock"></i> পাসওয়ার্ড</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="login-password" placeholder="আপনার পাসওয়ার্ড দিন" required>
+                    </div>
+                </div>
+                <button type="submit" class="premium-action-btn">লগইন করুন <i class="fa-solid fa-arrow-right-to-bracket"></i></button>
+            </form>
+            <p class="switch-helper-text">নতুন ইউজার? <a href="#" onclick="switchAuthMode('register')">নতুন অ্যাকাউন্ট খুলুন</a></p>
+        </div>
+
+        <div id="register-box" class="auth-card" style="display: none;">
+            <form id="register-form">
+                <div class="input-field-group">
+                    <label><i class="fa-solid fa-user"></i> আপনার নাম</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="reg-name" placeholder="আপনার পুরো নাম লিখুন">
+                    </div>
+                </div>
+                <div class="input-field-group">
+                    <label><i class="fa-solid fa-phone"></i> মোবাইল নাম্বার</label>
+                    <div class="input-wrapper">
+                        <input type="tel" id="reg-phone" placeholder="01XXXXXXXXX">
+                    </div>
+                </div>
+                <div class="input-field-group">
+                    <label><i class="fa-solid fa-lock"></i> পাসওয়ার্ড (সর্বনিম্ন ৬ ডিজিট)</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="reg-password" placeholder="একটি স্ট্রং পাসওয়ার্ড দিন">
+                    </div>
+                </div>
+                <div class="input-field-group">
+                    <label><i class="fa-solid fa-gift"></i> রেফার কোড (যদি থাকে)</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="reg-refer" placeholder="ঐচ্ছিক (না দিলেও সমস্যা নেই)">
+                    </div>
+                </div>
+                <button type="submit" class="premium-action-btn register-theme-btn">অ্যাকাউন্ট তৈরি করুন <i class="fa-solid fa-user-plus"></i></button>
+            </form>
+            <p class="switch-helper-text">অলরেডি অ্যাকাউন্ট আছে? <a href="#" onclick="switchAuthMode('login')">লগইন করুন</a></p>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

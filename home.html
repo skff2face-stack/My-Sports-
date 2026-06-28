@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Sports - Premium Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+
+    <div class="home-header">
+        <div class="header-left">
+            <div class="brand-logo-container">
+                <img src="1000071054.jpg" alt="My Sports Logo" class="app-logo-home">
+            </div>
+            <span class="app-name-top">My Sports</span>
+        </div>
+        <div class="header-right">
+            <div class="noti-icon" onclick="alert('কোনো নতুন নোটিফিকেশন নেই')">
+                <i class="fa-solid fa-bell"></i>
+            </div>
+            <div class="wallet-box" onclick="openModal('wallet-modal')">
+                <i class="fa-solid fa-wallet"></i>
+                <span id="user-balance">৳ 0</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-home-view" class="view-section active">
+        <div class="urgent-notice">
+            <span class="notice-badge">জরুরি নোটিশ</span>
+            <marquee id="app-notice" behavior="scroll" direction="left">আমাদের অ্যাপে আপনাকে স্বাগতম! ভ্যালিড রেফার করে জিতে নিন ফ্রি টুর্নামেন্ট টিকিট।</marquee>
+        </div>
+
+        <div class="youtube-slider">
+            <div class="slider-banner">
+                <i class="fa-brands fa-youtube" style="color: #ff4500; font-size: 40px; margin-bottom: 10px;"></i>
+                <h4>কিভাবে ম্যাচে জয়েন করবেন?</h4>
+                <p>আমাদের ইউটিউব ভিডিওটি দেখতে এখানে ক্লিক করুন</p>
+            </div>
+        </div>
+
+        <div class="category-grid">
+            <button class="cate-btn" onclick="loadMatches('br_solo')">
+                <i class="fa-solid fa-user"></i><span>BR SOLO</span>
+            </button>
+            <button class="cate-btn" onclick="loadMatches('br_duo')">
+                <i class="fa-solid fa-user-group"></i><span>BR DUO</span>
+            </button>
+            <button class="cate-btn" onclick="loadMatches('br_squad')">
+                <i class="fa-solid fa-users"></i><span>BR SQUAD</span>
+            </button>
+            <button class="cate-btn" onclick="loadMatches('clash_squad')">
+                <i class="fa-solid fa-gun"></i><span>CLASH SQUAD</span>
+            </button>
+            <button class="cate-btn free-tag" onclick="loadMatches('free_match')">
+                <i class="fa-solid fa-gift"></i><span>FREE MATCH</span>
+            </button>
+            <button class="cate-btn" onclick="loadMatches('lonewolf')">
+                <i class="fa-solid fa-skull"></i><span>LONEWOLF</span>
+            </button>
+        </div>
+
+        <div class="section-title">
+            <h3><i class="fa-solid fa-trophy"></i> ম্যাচ বা লিডারবোর্ড লিষ্ট</h3>
+        </div>
+        
+        <div class="tournament-container" id="dynamic-match-box">
+            <div class="empty-state-msg">উপরের যেকোনো গেম মোডে ক্লিক করে ম্যাচগুলো দেখুন।</div>
+        </div>
+    </div>
+
+
+    <div id="main-profile-view" class="view-section" style="display: none;">
+        <div class="user-profile-card">
+            <div class="profile-avatar-wrapper">
+                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="User Avatar" id="user-current-avatar" class="user-large-avatar">
+            </div>
+            <h2 id="user-display-name">Loading...</h2>
+            <p id="user-display-phone" style="color: rgba(255,255,255,0.5); font-size: 14px; margin-top: 4px;">+880</p>
+        </div>
+
+        <div class="profile-settings-box">
+            <h3><i class="fa-solid fa-user-gear"></i> অ্যাকাউন্ট কাস্টমাইজেশন</h3>
+            <form id="profile-update-form">
+                <div class="modal-input-group">
+                    <label>আপনার নাম পরিবর্তন করুন</label>
+                    <input type="text" id="profile-name-input" required>
+                </div>
+                <div class="modal-input-group">
+                    <label>অবতার লোগো (ইমেজ ইউআরএল লিংক)</label>
+                    <input type="text" id="profile-avatar-input" placeholder="https://link.com/photo.jpg">
+                </div>
+                <button type="submit" class="profile-save-btn">পরিবর্তন সংরক্ষণ করুন</button>
+            </form>
+        </div>
+
+        <button class="logout-btn-premium" onclick="logoutUser()">
+            <i class="fa-solid fa-right-from-bracket"></i> লগআউট করুন
+        </button>
+    </div>
+
+
+    <div style="height: 90px;"></div>
+
+    <div class="bottom-nav">
+        <div class="nav-item active" id="nav-home-btn" onclick="switchView('home')">
+            <i class="fa-solid fa-house"></i><span>হোম</span>
+        </div>
+        <div class="nav-item" onclick="openModal('refer-modal')">
+            <i class="fa-solid fa-gift"></i><span>রেফার</span>
+        </div>
+        <div class="nav-item" onclick="alert('লিডারবোর্ড পেজ শীঘ্রই আসছে!')">
+            <i class="fa-solid fa-ranking-star"></i><span>লিডারবোর্ড</span>
+        </div>
+        <div class="nav-item" id="nav-profile-btn" onclick="switchView('profile')">
+            <i class="fa-solid fa-user"></i><span>প্রোফাইল</span>
+        </div>
+    </div>
+
+
+    <div id="refer-modal" class="custom-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('refer-modal')">&times;</span>
+            <div class="refer-card-header">
+                <i class="fa-solid fa-gift refer-icon-animated"></i>
+                <h3>রেফারেল রিওয়ার্ডস অফার</h3>
+            </div>
+            <div class="refer-body-content">
+                <div class="offer-row">
+                    <span class="offer-title">🔥 অফার ১:</span> <span class="offer-detail">২ জন ভ্যালিড রেফারে ১টি Lonewolf ম্যাচ ফ্রি!</span>
+                </div>
+                <div class="offer-row">
+                    <span class="offer-title">🔥 অফার ২:</span> <span class="offer-detail">৫ জন ভ্যালিড রেফারে ১টি BR ম্যাচ ফ্রি!</span>
+                </div>
+                <div class="my-code-section">
+                    <label>আপনার রেফার কোড:</label>
+                    <div class="code-box">
+                        <span id="display-my-refer">Loading...</span>
+                        <button onclick="copyReferCode()"><i class="fa-solid fa-copy"></i> Copy</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="wallet-modal" class="custom-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('wallet-modal')">&times;</span>
+            <h3><i class="fa-solid fa-wallet"></i> ওয়ালেট ব্যালেন্স</h3>
+            <div class="wallet-balance-display">৳ <span id="modal-user-balance">0</span></div>
+            <div class="wallet-actions">
+                <button class="action-tab active" onclick="switchWalletTab('deposit-tab')">ডিপোজিট</button>
+                <button class="action-tab" onclick="switchWalletTab('withdraw-tab')">উইথড্র</button>
+            </div>
+
+            <div id="deposit-tab" class="wallet-form-section active">
+                <div class="payment-number-box">
+                    <div><strong>বিকাশ (Personal):</strong> <span>01620874703</span></div>
+                    <div><strong>নগদ (Personal):</strong> <span>01620874703</span></div>
+                </div>
+                <form id="deposit-form">
+                    <div class="modal-input-group">
+                        <label>টাকার পরিমাণ</label>
+                        <input type="number" id="dep-amount" required>
+                    </div>
+                    <div class="modal-input-group">
+                        <label>পেমেন্ট মেথড</label>
+                        <select id="dep-method" required>
+                            <option value="Bkash">বিকাশ (Bkash)</option>
+                            <option value="Nagad">নগদ (Nagad)</option>
+                        </select>
+                    </div>
+                    <div class="modal-input-group">
+                        <label>ট্রানজেকশন আইডি (TxnID)</label>
+                        <input type="text" id="dep-txnid" required>
+                    </div>
+                    <button type="submit" class="modal-submit-btn">ডিপোজিট রিকোয়েস্ট পাঠান</button>
+                </form>
+            </div>
+
+            <div id="withdraw-tab" class="wallet-form-section">
+                <form id="withdraw-form">
+                    <div class="modal-input-group">
+                        <label>টাকার পরিমাণ</label>
+                        <input type="number" id="with-amount" required>
+                    </div>
+                    <div class="modal-input-group">
+                        <label>পেমেন্ট মেথড</label>
+                        <select id="with-method" required>
+                            <option value="Bkash">বিকাশ</option>
+                            <option value="Nagad">নগদ</option>
+                        </select>
+                    </div>
+                    <div class="modal-input-group">
+                        <label>আপনার বিকাশ/নগদ নাম্বার</label>
+                        <input type="tel" id="with-number" required>
+                    </div>
+                    <button type="submit" class="modal-submit-btn withdraw-btn">উইথড্র রিকোয়েস্ট পাঠান</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
